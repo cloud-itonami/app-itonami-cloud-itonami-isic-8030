@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-803-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8030",
+  "ontologySha256": "352dead753f6f1f9371544031423711d50b004254f597edb7a018cb863a7d99a",
+  "ontologyMetadataSha256": "497d0805c7f56642fff5308aa75f3ddcf4160cf84a3dc7682760fc3f4f058ac0",
+  "sdkTreeSha256": "3b9d35ed8151b4fced9950b6d1f569c4451fcd895ea15a433e5bb4061eca8d6d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "98a8922641370f3da2015fc8f8cdfb25430a00e5570fc57985240db9b2407785"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4873283507dc5b99acadefc4bc92f528ac780bcf4362b3457a0f6d6739c097d3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ada87685582def6af43bf1b744e5324462d125cf97901bd2d007259ca2820938"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorDecision.ts",
+      "sha256": "5d251418f128ccdc63f0e1ddf5057edc55e5b5112dea4253a1ace1364046ac10"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeCase.ts",
+      "sha256": "4b23e4611071d989c4801ccf7488639c4215a3d4bca14e9bbf42838ef1d2079e"
+    },
+    {
+      "path": "sdk/ontology/actions/captureEvidence.ts",
+      "sha256": "5a995ed404885314dfedc5d107a749109093113f53a7ad8bf81bef9ec8184aac"
+    },
+    {
+      "path": "sdk/ontology/actions/completeInvestigationPhase.ts",
+      "sha256": "43385c04b947c34673e9d0389dcf4bcf0559ad8b294a23d4b260626902ef5059"
+    },
+    {
+      "path": "sdk/ontology/actions/issueInvestigatorLicense.ts",
+      "sha256": "6c051803aa850d6b55a3c04d8cf82784bb00dd2905144dceaa1d1bde0de13e6c"
+    },
+    {
+      "path": "sdk/ontology/actions/startSurveillanceObservation.ts",
+      "sha256": "eec244f6c6e4e836d177bd41924a53997a7df3330b0b4fa85ce584e9d038df49"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a6ff92b8e48389567930c9553bc54a9334ff3ec171c98b4075bfcfebb1bc3b14"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dc07f2e78299d1ee84b673ad23ffa986d2b455eb99a8ef7a1e1ae4398cc60ed5"
+    },
+    {
+      "path": "sdk/ontology/objects/CaseAuthorization.ts",
+      "sha256": "ae5dba91133f0e08331b8736ba5ee074fb083bd881d03a6b7abeb498d8709a10"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceRecord.ts",
+      "sha256": "7c45c512e3acbf5b642f6fea0ae9f8d424ae741b8bfc5a5b16560432b4158434"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "7fc37c6be03903f61fe72115472127bffd89f9cb251c8a0329acce58e12947a2"
+    },
+    {
+      "path": "sdk/ontology/objects/InvestigationPhase.ts",
+      "sha256": "8434aba9d5d3c2e81c09661589c1eb97dd207b3ab2f0152fd0cf2bfadb38a662"
+    },
+    {
+      "path": "sdk/ontology/objects/InvestigatorLicense.ts",
+      "sha256": "c07fe2fb09783f0192654d27bdef0c25894a155fe8153e3660991bdff34ea0a9"
+    },
+    {
+      "path": "sdk/ontology/objects/SurveillanceObservation.ts",
+      "sha256": "50c2f0855f00040fce3df70a03f79d4c5002bf3191cc5336a879bf9940af7157"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
