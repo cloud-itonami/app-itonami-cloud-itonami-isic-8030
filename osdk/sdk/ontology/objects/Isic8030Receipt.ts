@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CaseAuthorization } from './CaseAuthorization.js';
+import type { Isic8030SchemeEntry } from './Isic8030SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InvestigatorLicense {
+export namespace Isic8030Receipt {
   export type PropertyKeys =
-    | 'active'
-    | 'caseId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiresAt'
     | 'governanceStatus'
-    | 'holderName'
-    | 'issuedAt'
-    | 'licenseClass'
-    | 'licenseId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedCaseAuthorizations: $SingleLinkAccessor<CaseAuthorization>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8030SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CaseId'
-     */
-    readonly caseId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +64,45 @@ export namespace InvestigatorLicense {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiresAt'
-     */
-    readonly expiresAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HolderName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly holderName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LicenseClass'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly licenseClass: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseId'
+     *   display name: 'RootCid'
      */
-    readonly licenseId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace InvestigatorLicense {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InvestigatorLicense, InvestigatorLicense.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8030Receipt, Isic8030Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InvestigatorLicense.Props = keyof InvestigatorLicense.Props,
-  > = $Osdk.Instance<InvestigatorLicense, OPTIONS, K>;
+    K extends keyof Isic8030Receipt.Props = keyof Isic8030Receipt.Props,
+  > = $Osdk.Instance<Isic8030Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InvestigatorLicense.Props = keyof InvestigatorLicense.Props,
+    K extends keyof Isic8030Receipt.Props = keyof Isic8030Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InvestigatorLicense extends $ObjectTypeDefinition {
+export interface Isic8030Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InvestigatorLicense';
-  primaryKeyApiName: 'licenseId';
+  apiName: 'Isic8030Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InvestigatorLicense.ObjectSet;
-    props: InvestigatorLicense.Props;
-    linksType: InvestigatorLicense.Links;
-    strictProps: InvestigatorLicense.StrictProps;
-    requiredProps: 'licenseId';
-    apiName: 'InvestigatorLicense';
-    description: 'A licensed private investigator authorized to conduct ISIC Rev.5 8030 activities.';
-    displayName: 'Investigator License';
+    objectSet: Isic8030Receipt.ObjectSet;
+    props: Isic8030Receipt.Props;
+    linksType: Isic8030Receipt.Links;
+    strictProps: Isic8030Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8030Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8030.';
+    displayName: 'ISIC-8030 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface InvestigatorLicense extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCaseAuthorizations: $ObjectMetadata.Link<CaseAuthorization, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8030SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'licenseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CaseId'
-       */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +199,45 @@ export interface InvestigatorLicense extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiresAt'
-       */
-      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HolderName'
+       *   display name: 'OntologyVerificationState'
        */
-      holderName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'ReceiptId'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseClass'
+       *   display name: 'RepositoryAnchorId'
        */
-      licenseClass: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseId'
+       *   display name: 'RootCid'
        */
-      licenseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface InvestigatorLicense extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InvestigatorLicense';
+    rid: 'ri.Isic8030Receipt';
     status: 'ACTIVE';
-    titleProperty: 'licenseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InvestigatorLicense = {
+export const Isic8030Receipt = {
   type: 'object',
-  apiName: 'InvestigatorLicense',
+  apiName: 'Isic8030Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'licenseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InvestigatorLicense',
+    rid: 'ri.Isic8030Receipt',
   },
-} satisfies InvestigatorLicense & { internalDoNotUseMetadata: { rid: string } } as InvestigatorLicense;
+} satisfies Isic8030Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8030Receipt;
