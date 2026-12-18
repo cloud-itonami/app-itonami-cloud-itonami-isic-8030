@@ -1,198 +1,40 @@
 {
   "actionTypes": {
-    "approve-governor-decision": {
-      "apiName": "approve-governor-decision",
-      "description": "Record a governor approval or denial for a gated investigation phase or action.",
-      "displayName": "Approve Governor Decision",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISIC-8030 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "GovernorDecision",
+          "objectTypeApiName": "Isic8030SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decidedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DecidedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decisionId": {
+        "canonicalParentScheme": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DecisionId",
+          "displayName": "CanonicalParentScheme",
           "required": true,
           "typeClasses": []
         },
-        "decisionType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DecisionType",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "humanSignOff": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HumanSignOff",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "rationale": {
+        "codebookDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Rationale",
-          "required": true,
-          "typeClasses": []
-        },
-        "safetyCritical": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SafetyCritical",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.approve-governor-decision",
-      "status": "ACTIVE"
-    },
-    "authorize-case": {
-      "apiName": "authorize-case",
-      "description": "Authorize a new investigation case with scope, subject, and assigned investigator.",
-      "displayName": "Authorize Case",
-      "operations": [
-        {
-          "objectTypeApiName": "CaseAuthorization",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "authorizedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AuthorizedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "caseId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CaseId",
+          "displayName": "CodebookDigest",
           "required": true,
           "typeClasses": []
         },
@@ -276,57 +118,48 @@
             }
           }
         },
-        "observationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservationId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "phaseId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "riskLevel": {
+        "revisionLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RiskLevel",
+          "displayName": "RevisionLabel",
           "required": false,
           "typeClasses": []
         },
-        "scopeDescription": {
+        "schemeCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScopeDescription",
+          "displayName": "SchemeCode",
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": false,
-          "typeClasses": []
-        },
-        "subjectName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SubjectName",
+          "displayName": "SchemeEntryId",
           "required": true,
           "typeClasses": []
         },
@@ -349,45 +182,36 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.authorize-case",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "capture-evidence": {
-      "apiName": "capture-evidence",
-      "description": "Record captured evidence with chain-of-custody hash and verification status.",
-      "displayName": "Capture Evidence",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISIC-8030.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "EvidenceRecord",
+          "objectTypeApiName": "Isic8030CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "captureMethod": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CaptureMethod",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "capturedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CapturedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "chainOfCustodyHash": {
+        "conceptNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChainOfCustodyHash",
-          "required": true,
+          "displayName": "ConceptNodeId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -399,21 +223,21 @@
           "required": true,
           "typeClasses": []
         },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceId",
           "required": true,
           "typeClasses": []
         },
@@ -444,233 +268,278 @@
             }
           }
         },
-        "fileSizeBytes": {
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "mappingRelation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MappingRelation",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-crosswalk-edge",
+      "status": "ACTIVE"
+    },
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISIC-8030 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
+      "operations": [
+        {
+          "objectTypeApiName": "Isic8030ConceptNode",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hierarchyDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "FileSizeBytes",
+          "displayName": "HierarchyDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "governanceStatus": {
+        "parentConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Verified",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.capture-evidence",
-      "status": "ACTIVE"
-    },
-    "complete-investigation-phase": {
-      "apiName": "complete-investigation-phase",
-      "description": "Mark an investigation phase as completed with final progress and timestamp.",
-      "displayName": "Complete Investigation Phase",
-      "operations": [
-        {
-          "objectTypeApiName": "InvestigationPhase",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "completedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CompletedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decisionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governorApprovalRequired": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GovernorApprovalRequired",
+          "displayName": "SchemeEntryId",
           "required": false,
-          "typeClasses": []
-        },
-        "phaseId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PhaseId",
-          "required": true,
-          "typeClasses": []
-        },
-        "phaseName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PhaseName",
-          "required": true,
-          "typeClasses": []
-        },
-        "progressPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ProgressPercent",
-          "required": false,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -692,475 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.complete-investigation-phase",
-      "status": "ACTIVE"
-    },
-    "issue-investigator-license": {
-      "apiName": "issue-investigator-license",
-      "description": "Issue a new investigator license with class, validity period, and holder details.",
-      "displayName": "Issue Investigator License",
-      "operations": [
-        {
-          "objectTypeApiName": "InvestigatorLicense",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "active": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Active",
-          "required": false,
-          "typeClasses": []
-        },
-        "caseId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CaseId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "expiresAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiresAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "holderName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HolderName",
-          "required": true,
-          "typeClasses": []
-        },
-        "issuedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IssuedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "licenseClass": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LicenseClass",
-          "required": true,
-          "typeClasses": []
-        },
-        "licenseId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LicenseId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.issue-investigator-license",
-      "status": "ACTIVE"
-    },
-    "start-surveillance-observation": {
-      "apiName": "start-surveillance-observation",
-      "description": "Initiate a robotics-assisted surveillance observation under an authorized case.",
-      "displayName": "Start Surveillance Observation",
-      "operations": [
-        {
-          "objectTypeApiName": "SurveillanceObservation",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "covert": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Covert",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "durationSeconds": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationSeconds",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "endedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EndedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "observationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ObservationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "platformType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PlatformType",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.start-surveillance-observation",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "CaseAuthorization": {
+    "Isic8030ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,64 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedCases",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic8030SchemeEntry.scheme-to-concept-nodes.Isic8030ConceptNode",
+          "objectTypeApiName": "Isic8030SchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
           "cardinality": "MANY",
-          "displayName": "assignedCases",
-          "linkTypeRid": "ri.CaseAuthorization.case-assigned-to-investigator.InvestigatorLicense",
-          "objectTypeApiName": "InvestigatorLicense",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentCase",
-          "cardinality": "ONE",
-          "displayName": "parentCase",
-          "foreignKeyPropertyApiName": "observationId",
-          "linkTypeRid": "ri.SurveillanceObservation.observation-under-case.CaseAuthorization",
-          "objectTypeApiName": "SurveillanceObservation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentCaseRef4",
-          "cardinality": "ONE",
-          "displayName": "parentCaseRef4",
-          "foreignKeyPropertyApiName": "phaseId",
-          "linkTypeRid": "ri.InvestigationPhase.phase-belongs-to-case.CaseAuthorization",
-          "objectTypeApiName": "InvestigationPhase",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isic8030ConceptNode.concept-to-crosswalk-edges.Isic8030CrosswalkEdge",
+          "objectTypeApiName": "Isic8030CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "CaseAuthorization",
+        "apiName": "Isic8030ConceptNode",
         "datasources": [],
-        "description": "An authorized investigation case with scope, subject, and assigned investigator.",
-        "displayName": "Case Authorization",
+        "description": "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+        "displayName": "ISIC-8030 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "caseId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "authorizedAt": {
+          "canonicalLabel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AuthorizedAt",
-            "rid": "ri.CaseAuthorization.authorizedAt",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isic8030ConceptNode.canonicalLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "caseId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaseId",
-            "rid": "ri.CaseAuthorization.caseId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8030ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isic8030ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic8030ConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1238,7 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CaseAuthorization.createdAt",
+            "rid": "ri.Isic8030ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1250,7 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CaseAuthorization.egressPermitted",
+            "rid": "ri.Isic8030ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1262,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CaseAuthorization.executionMode",
+            "rid": "ri.Isic8030ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1274,252 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CaseAuthorization.governanceStatus",
+            "rid": "ri.Isic8030ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ObservationId",
-            "rid": "ri.CaseAuthorization.observationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "phaseId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PhaseId",
-            "rid": "ri.CaseAuthorization.phaseId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "riskLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RiskLevel",
-            "rid": "ri.CaseAuthorization.riskLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scopeDescription": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScopeDescription",
-            "rid": "ri.CaseAuthorization.scopeDescription",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.CaseAuthorization.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "subjectName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SubjectName",
-            "rid": "ri.CaseAuthorization.subjectName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.CaseAuthorization.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.CaseAuthorization.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.CaseAuthorization",
-        "status": "ACTIVE",
-        "titleProperty": "caseId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "EvidenceRecord": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "evidenceRecords",
-          "cardinality": "MANY",
-          "displayName": "evidenceRecords",
-          "linkTypeRid": "ri.EvidenceRecord.evidence-from-observation.SurveillanceObservation",
-          "objectTypeApiName": "SurveillanceObservation",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "EvidenceRecord",
-        "datasources": [],
-        "description": "A captured piece of evidence linked to a case and observation.",
-        "displayName": "Evidence Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "evidenceId",
-        "properties": {
-          "captureMethod": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CaptureMethod",
-            "rid": "ri.EvidenceRecord.captureMethod",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "capturedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CapturedAt",
-            "rid": "ri.EvidenceRecord.capturedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "chainOfCustodyHash": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ChainOfCustodyHash",
-            "rid": "ri.EvidenceRecord.chainOfCustodyHash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.EvidenceRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.EvidenceRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evidenceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceId",
-            "rid": "ri.EvidenceRecord.evidenceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.EvidenceRecord.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fileSizeBytes": {
+          "hierarchyDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "FileSizeBytes",
-            "rid": "ri.EvidenceRecord.fileSizeBytes",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isic8030ConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.EvidenceRecord.governanceStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8030ConceptNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parentConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isic8030ConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8030ConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic8030ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1531,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.EvidenceRecord.updatedAt",
+            "rid": "ri.Isic8030ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1543,19 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.EvidenceRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Verified",
-            "rid": "ri.EvidenceRecord.verified",
+            "rid": "ri.Isic8030ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1563,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.EvidenceRecord",
+        "rid": "ri.Isic8030ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "evidenceId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "GovernorDecision": {
+    "Isic8030CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1581,228 +908,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedPhases",
-          "cardinality": "MANY",
-          "displayName": "governedPhases",
-          "linkTypeRid": "ri.GovernorDecision.governor-decision-gates-phase.InvestigationPhase",
-          "objectTypeApiName": "InvestigationPhase",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "GovernorDecision",
-        "datasources": [],
-        "description": "A decision record from the Private Investigation Governor gating actions or phases.",
-        "displayName": "Governor Decision",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "decisionId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.GovernorDecision.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "decidedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DecidedAt",
-            "rid": "ri.GovernorDecision.decidedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "decisionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DecisionId",
-            "rid": "ri.GovernorDecision.decisionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "decisionType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DecisionType",
-            "rid": "ri.GovernorDecision.decisionType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.GovernorDecision.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.GovernorDecision.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.GovernorDecision.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "humanSignOff": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HumanSignOff",
-            "rid": "ri.GovernorDecision.humanSignOff",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rationale": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Rationale",
-            "rid": "ri.GovernorDecision.rationale",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "safetyCritical": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "SafetyCritical",
-            "rid": "ri.GovernorDecision.safetyCritical",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.GovernorDecision.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.GovernorDecision.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.GovernorDecision",
-        "status": "ACTIVE",
-        "titleProperty": "decisionId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "InvestigationPhase": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "phases",
-          "cardinality": "MANY",
-          "displayName": "phases",
-          "linkTypeRid": "ri.InvestigationPhase.phase-belongs-to-case.CaseAuthorization",
-          "objectTypeApiName": "CaseAuthorization",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governingDecision",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "governingDecision",
-          "foreignKeyPropertyApiName": "decisionId",
-          "linkTypeRid": "ri.GovernorDecision.governor-decision-gates-phase.InvestigationPhase",
-          "objectTypeApiName": "GovernorDecision",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isic8030ConceptNode.concept-to-crosswalk-edges.Isic8030CrosswalkEdge",
+          "objectTypeApiName": "Isic8030ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "InvestigationPhase",
+        "apiName": "Isic8030CrosswalkEdge",
         "datasources": [],
-        "description": "A defined phase within an investigation workflow (intake, planning, execution, reporting).",
-        "displayName": "Investigation Phase",
+        "description": "Deterministic typed crosswalk link connecting ISIC-8030 concepts to external registries.",
+        "displayName": "ISIC-8030 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "phaseId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.InvestigationPhase.completedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8030CrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic8030CrosswalkEdge.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1814,19 +960,19 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.InvestigationPhase.createdAt",
+            "rid": "ri.Isic8030CrosswalkEdge.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionId": {
+          "crosswalkEdgeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DecisionId",
-            "rid": "ri.InvestigationPhase.decisionId",
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isic8030CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1838,7 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.InvestigationPhase.egressPermitted",
+            "rid": "ri.Isic8030CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1850,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.InvestigationPhase.executionMode",
+            "rid": "ri.Isic8030CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1862,67 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.InvestigationPhase.governanceStatus",
+            "rid": "ri.Isic8030CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governorApprovalRequired": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GovernorApprovalRequired",
-            "rid": "ri.InvestigationPhase.governorApprovalRequired",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "phaseId": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseId",
-            "rid": "ri.InvestigationPhase.phaseId",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isic8030CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseName",
-            "rid": "ri.InvestigationPhase.phaseName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8030CrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "progressPercent": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ProgressPercent",
-            "rid": "ri.InvestigationPhase.progressPercent",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8030CrosswalkEdge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "targetConceptCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.InvestigationPhase.startedAt",
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isic8030CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isic8030CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1934,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.InvestigationPhase.updatedAt",
+            "rid": "ri.Isic8030CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1946,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.InvestigationPhase.validationDigest",
+            "rid": "ri.Isic8030CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1954,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.InvestigationPhase",
+        "rid": "ri.Isic8030CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "phaseId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "InvestigatorLicense": {
+    "Isic8030Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1972,47 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedCaseAuthorizations",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "assignedCaseAuthorizations",
-          "foreignKeyPropertyApiName": "caseId",
-          "linkTypeRid": "ri.CaseAuthorization.case-assigned-to-investigator.InvestigatorLicense",
-          "objectTypeApiName": "CaseAuthorization",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic8030SchemeEntry.scheme-to-receipts.Isic8030Receipt",
+          "objectTypeApiName": "Isic8030SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "InvestigatorLicense",
+        "apiName": "Isic8030Receipt",
         "datasources": [],
-        "description": "A licensed private investigator authorized to conduct ISIC Rev.5 8030 activities.",
-        "displayName": "Investigator License",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISIC-8030.",
+        "displayName": "ISIC-8030 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "licenseId",
+        "primaryKey": "receiptId",
         "properties": {
-          "active": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Active",
-            "rid": "ri.InvestigatorLicense.active",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "caseId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaseId",
-            "rid": "ri.InvestigatorLicense.caseId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8030Receipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2024,7 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.InvestigatorLicense.createdAt",
+            "rid": "ri.Isic8030Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -2036,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.InvestigatorLicense.egressPermitted",
+            "rid": "ri.Isic8030Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2048,19 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.InvestigatorLicense.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "expiresAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExpiresAt",
-            "rid": "ri.InvestigatorLicense.expiresAt",
+            "rid": "ri.Isic8030Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -2072,55 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.InvestigatorLicense.governanceStatus",
+            "rid": "ri.Isic8030Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "holderName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HolderName",
-            "rid": "ri.InvestigatorLicense.holderName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8030Receipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IssuedAt",
-            "rid": "ri.InvestigatorLicense.issuedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "licenseClass": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseClass",
-            "rid": "ri.InvestigatorLicense.licenseClass",
+            "displayName": "ReceiptId",
+            "rid": "ri.Isic8030Receipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseId",
-            "rid": "ri.InvestigatorLicense.licenseId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8030Receipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.Isic8030Receipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic8030Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isic8030Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -2132,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.InvestigatorLicense.updatedAt",
+            "rid": "ri.Isic8030Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2144,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.InvestigatorLicense.validationDigest",
+            "rid": "ri.Isic8030Receipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isic8030Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -2152,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.InvestigatorLicense",
+        "rid": "ri.Isic8030Receipt",
         "status": "ACTIVE",
-        "titleProperty": "licenseId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SurveillanceObservation": {
+    "Isic8030SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2170,43 +1328,84 @@
       },
       "linkTypes": [
         {
-          "apiName": "observations",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "observations",
-          "linkTypeRid": "ri.SurveillanceObservation.observation-under-case.CaseAuthorization",
-          "objectTypeApiName": "CaseAuthorization",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isic8030SchemeEntry.scheme-to-concept-nodes.Isic8030ConceptNode",
+          "objectTypeApiName": "Isic8030ConceptNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceObservation",
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isic8030SchemeEntry.scheme-to-receipts.Isic8030Receipt",
+          "objectTypeApiName": "Isic8030Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "sourceObservation",
-          "foreignKeyPropertyApiName": "evidenceId",
-          "linkTypeRid": "ri.EvidenceRecord.evidence-from-observation.SurveillanceObservation",
-          "objectTypeApiName": "EvidenceRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic8030-to-repository-anchor.Isic8030SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic8030-to-canonical-parent.Isic8030SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SurveillanceObservation",
+        "apiName": "Isic8030SchemeEntry",
         "datasources": [],
-        "description": "A robotics-assisted observation or surveillance operation conducted under case authorization.",
-        "displayName": "Surveillance Observation",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-8030).",
+        "displayName": "ISIC-8030 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "observationId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "covert": {
+          "canonicalParentScheme": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Covert",
-            "rid": "ri.SurveillanceObservation.covert",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isic8030SchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8030SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isic8030SchemeEntry.codebookDigest",
             "status": {
               "type": "active"
             },
@@ -2218,19 +1417,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SurveillanceObservation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "durationSeconds": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DurationSeconds",
-            "rid": "ri.SurveillanceObservation.durationSeconds",
+            "rid": "ri.Isic8030SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -2242,31 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SurveillanceObservation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "endedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EndedAt",
-            "rid": "ri.SurveillanceObservation.endedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evidenceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceId",
-            "rid": "ri.SurveillanceObservation.evidenceId",
+            "rid": "ri.Isic8030SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2278,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SurveillanceObservation.executionMode",
+            "rid": "ri.Isic8030SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -2290,43 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SurveillanceObservation.governanceStatus",
+            "rid": "ri.Isic8030SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservationId",
-            "rid": "ri.SurveillanceObservation.observationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8030SchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "platformType": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlatformType",
-            "rid": "ri.SurveillanceObservation.platformType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8030SchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "revisionLabel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.SurveillanceObservation.startedAt",
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isic8030SchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.Isic8030SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic8030SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -2338,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SurveillanceObservation.updatedAt",
+            "rid": "ri.Isic8030SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2350,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SurveillanceObservation.validationDigest",
+            "rid": "ri.Isic8030SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2358,59 +1545,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SurveillanceObservation",
+        "rid": "ri.Isic8030SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "observationId"
+        "titleProperty": "schemeEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isic8030GovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isic8030GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic8030-to-repository-anchor.Isic8030SchemeEntry",
+          "objectTypeApiName": "Isic8030SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isic8030SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isic8030SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic8030-to-canonical-parent.Isic8030SchemeEntry",
+          "objectTypeApiName": "Isic8030SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsic8030",
-    "description": "Ontology for community investigation services covering investigator licensing, case authorization, robotics-assisted surveillance, and evidence reporting under a Private Investigation Governor.",
-    "displayName": "ISIC 8030 Investigation Ontology",
+    "description": "ISIC-8030: cloud-itonami-8030",
+    "displayName": "ISIC-8030 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-803-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

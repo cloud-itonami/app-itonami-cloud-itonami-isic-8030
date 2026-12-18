@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InvestigatorLicense } from './InvestigatorLicense.js';
-import type { SurveillanceObservation } from './SurveillanceObservation.js';
-import type { InvestigationPhase } from './InvestigationPhase.js';
+import type { Isic8030ConceptNode } from './Isic8030ConceptNode.js';
+import type { Isic8030Receipt } from './Isic8030Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CaseAuthorization {
+export namespace Isic8030SchemeEntry {
   export type PropertyKeys =
-    | 'authorizedAt'
-    | 'caseId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'observationId'
-    | 'phaseId'
-    | 'riskLevel'
-    | 'scopeDescription'
-    | 'status'
-    | 'subjectName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedCases: InvestigatorLicense.ObjectSet;
-    readonly parentCase: $SingleLinkAccessor<SurveillanceObservation>;
-    readonly parentCaseRef4: $SingleLinkAccessor<InvestigationPhase>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic8030ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic8030Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorizedAt'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly authorizedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,39 +88,33 @@ export namespace CaseAuthorization {
     /**
      *   property status: active
      *
-     *   display name: 'ObservationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RevisionLabel'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeDescription'
+     *   display name: 'SchemeCode'
      */
-    readonly scopeDescription: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeEntryId'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubjectName'
-     */
-    readonly subjectName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,35 +130,35 @@ export namespace CaseAuthorization {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CaseAuthorization, CaseAuthorization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8030SchemeEntry, Isic8030SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseAuthorization.Props = keyof CaseAuthorization.Props,
-  > = $Osdk.Instance<CaseAuthorization, OPTIONS, K>;
+    K extends keyof Isic8030SchemeEntry.Props = keyof Isic8030SchemeEntry.Props,
+  > = $Osdk.Instance<Isic8030SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseAuthorization.Props = keyof CaseAuthorization.Props,
+    K extends keyof Isic8030SchemeEntry.Props = keyof Isic8030SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CaseAuthorization extends $ObjectTypeDefinition {
+export interface Isic8030SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CaseAuthorization';
-  primaryKeyApiName: 'caseId';
+  apiName: 'Isic8030SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CaseAuthorization.ObjectSet;
-    props: CaseAuthorization.Props;
-    linksType: CaseAuthorization.Links;
-    strictProps: CaseAuthorization.StrictProps;
-    requiredProps: 'caseId';
-    apiName: 'CaseAuthorization';
-    description: 'An authorized investigation case with scope, subject, and assigned investigator.';
-    displayName: 'Case Authorization';
+    objectSet: Isic8030SchemeEntry.ObjectSet;
+    props: Isic8030SchemeEntry.Props;
+    linksType: Isic8030SchemeEntry.Links;
+    strictProps: Isic8030SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic8030SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-8030).';
+    displayName: 'ISIC-8030 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,32 +166,39 @@ export interface CaseAuthorization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCases: $ObjectMetadata.Link<InvestigatorLicense, true>;
-      parentCase: $ObjectMetadata.Link<SurveillanceObservation, false>;
-      parentCaseRef4: $ObjectMetadata.Link<InvestigationPhase, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic8030ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic8030Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'caseId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorizedAt'
+       *   display name: 'CanonicalParentScheme'
        */
-      authorizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +226,33 @@ export interface CaseAuthorization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObservationId'
+       *   display name: 'OntologyVerificationState'
        */
-      observationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RevisionLabel'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeDescription'
+       *   display name: 'SchemeCode'
        */
-      scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeEntryId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubjectName'
-       */
-      subjectName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +266,21 @@ export interface CaseAuthorization extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CaseAuthorization';
+    rid: 'ri.Isic8030SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'caseId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CaseAuthorization = {
+export const Isic8030SchemeEntry = {
   type: 'object',
-  apiName: 'CaseAuthorization',
+  apiName: 'Isic8030SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'caseId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CaseAuthorization',
+    rid: 'ri.Isic8030SchemeEntry',
   },
-} satisfies CaseAuthorization & { internalDoNotUseMetadata: { rid: string } } as CaseAuthorization;
+} satisfies Isic8030SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic8030SchemeEntry;
